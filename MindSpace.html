@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindSpace - You Are Not Alone</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --primary-light: #e0e7ff;
+            --teal: #0d9488;
+            --teal-light: #ccfbf1;
+            --rose: #e11d48;
+            --rose-light: #ffe4e6;
+            --amber: #d97706;
+            --amber-light: #fef3c7;
+            --sky: #0284c7;
+            --sky-light: #e0f2fe;
+            --violet: #7c3aed;
+            --violet-light: #ede9fe;
+            --emerald: #059669;
+            --emerald-light: #d1fae5;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,.08), 0 2px 4px -2px rgba(0,0,0,.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,.08), 0 4px 6px -4px rgba(0,0,0,.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f0f4ff;
+            color: var(--gray-900);
+            line-height: 1.65;
+        }
+
+        .topnav {
+            background: linear-gradient(135deg, #312e81, #4f46e5, #7c3aed);
+            color: #fff;
+            padding: .75rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: var(--shadow-xl);
+        }
+        .topnav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+        .topnav h1 { font-size: 1.3rem; font-weight: 800; letter-spacing: -.5px; }
+        .topnav h1 span { font-weight: 400; font-size: .85rem; opacity: .8; }
+        .nav-links { display: flex; gap: .35rem; flex-wrap: wrap; }
+        .nav-link {
+            padding: .35rem .65rem;
+            border: 1.5px solid rgba(255,255,255,.25);
+            background: rgba(255,255,255,.08);
+            color: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: .72rem;
+            font-weight: 600;
+            transition: .2s;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .nav-link:hover { background: rgba(255,255,255,.2); border-color: #fff; }
+        .nav-link.active { background: #fff; color: var(--primary-dark); border-color: #fff; }
+        .progress-wrap { max-width: 1100px; margin: .5rem auto 0; }
+        .progress-bg { background: rgba(255,255,255,.18); border-radius: 20px; height: 5px; overflow: hidden; }
+        .progress-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #34d399, #fbbf24, #f472b6);
+            transition: width .6s ease;
+        }
+        .progress-label { text-align: center; font-size: .7rem; margin-top: .2rem; opacity: .75; }
+
+        @media(max-width:700px) {
+            .nav-links { display: none; }
+            .topnav h1 { font-size: 1.1rem; }
+        }
+
+        .container { max-width: 880px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+        .page { display: none; animation: fadeUp .4s ease; }
+        .page.active { display: block; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+        }
+        .card h2 {
+            font-size: 1.35rem;
+            margin-bottom: .4rem;
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            flex-wrap: wrap;
+        }
+        .card h3 { font-size: 1.05rem; color: var(--gray-700); margin-bottom: .6rem; }
+        .card .desc {
+            color: var(--gray-500);
+            font-size: .92rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .hero-section { text-align: center; padding: 0; }
+        .hero-img-wrap {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            max-height: 380px;
+        }
+        .hero-img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            display: block;
+            filter: brightness(.85);
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 30%, rgba(49,46,129,.85));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            color: #fff;
+            text-align: center;
+        }
+        .hero-overlay p {
+            font-size: .95rem;
+            opacity: .9;
+            max-width: 600px;
+            margin: 0 auto .5rem;
+        }
+        .hero-big {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #fbbf24;
+            text-shadow: 0 2px 12px rgba(0,0,0,.5);
+            margin-top: .5rem;
+            letter-spacing: 1px;
+        }
+        .mission-text {
+            background: linear-gradient(135deg, var(--primary-light), var(--violet-light));
+            padding: 1.5rem;
+            border-radius: var(--radius-sm);
+            margin: 1.5rem 0;
+            border-left: 5px solid var(--primary);
+            font-size: .92rem;
+            line-height: 1.7;
+            color: var(--gray-700);
+        }
+
+        .alert {
+            padding: .8rem 1rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 1rem;
+            font-size: .88rem;
+            font-weight: 500;
+            display: flex;
+            align-items: flex-start;
+            gap: .4rem;
+            line-height: 1.5;
+        }
+        .alert-info { background: var(--sky-light); border: 1px solid #38bdf8; color: #075985; }
+        .alert-success { background: var(--emerald-light); border: 1px solid #34d399; color: #065f46; }
+        .alert-warn { background: var(--amber-light); border: 1px solid #fbbf24; color: #92400e; }
+        .alert-danger { background: var(--rose-light); border: 1px solid #fb7185; color: #9f1239; }
+        .alert-purple { background: var(--violet-light); border: 1px solid #a78bfa; color: #5b21b6; }
+
+        .fg { margin-bottom: 1.1rem; }
+        .fg label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: .3rem;
+            color: var(--gray-700);
+            font-size: .88rem;
+        }
+        .fg label .req { color: var(--rose); }
+        .fg input, .fg select, .fg textarea {
+            width: 100%;
+            padding: .6rem .8rem;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-size: .92rem;
+            transition: .2s;
+            font-family: inherit;
+            background: #fff;
+        }
+        .fg input:focus, .fg select:focus, .fg textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        .fg textarea { min-height: 80px; resize: vertical; }
+        .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        @media(max-width:600px) { .frow { grid-template-columns: 1fr; } }
+
+        .qsec-header {
+            padding: .65rem 1rem;
+            border-radius: var(--radius-sm);
+            margin: 1rem 0 .75rem;
+            font-weight: 700;
+            font-size: .9rem;
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+        }
+        .qsec-header.blue { background: #dbeafe; color: #1e40af; }
+        .qsec-header.green { background: #d1fae5; color: #065f46; }
+        .qsec-header.amber { background: #fef3c7; color: #92400e; }
+        .qsec-header.rose { background: #ffe4e6; color: #9f1239; }
+        .qsec-header.violet { background: #ede9fe; color: #5b21b6; }
+        .qsec-header.teal { background: #ccfbf1; color: #115e59; }
+        .qsec-header.sky { background: #e0f2fe; color: #075985; }
+
+        .qi {
+            padding: .75rem .85rem;
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-sm);
+            margin-bottom: .4rem;
+            transition: .2s;
+            background: #fff;
+        }
+        .qi:hover { border-color: var(--gray-300); background: var(--gray-50); }
+        .qi.done { border-color: #a7f3d0; background: #f0fdf4; }
+        .qi-text {
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: .5rem;
+            font-size: .9rem;
+            line-height: 1.45;
+            display: flex;
+            gap: .4rem;
+        }
+        .qi-num {
+            color: var(--primary);
+            font-weight: 800;
+            min-width: 26px;
+            font-size: .82rem;
+        }
+
+        .lk-row { display: flex; align-items: center; gap: 0; }
+        .lk-text { flex: 1; min-width: 0; }
+        .lk-opts { display: flex; gap: 0; flex-shrink: 0; }
+        .lk-opt { flex: 0 0 52px; text-align: center; }
+        .lk-opt input[type="radio"] { display: none; }
+        .lk-opt label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border: 2px solid var(--gray-200);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: .82rem;
+            font-weight: 700;
+            transition: .15s;
+            color: var(--gray-400);
+        }
+        .lk-opt label:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+            transform: scale(1.08);
+        }
+        .lk-opt input:checked + label {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(79,70,229,.25);
+        }
+        .lk-header { display: flex; justify-content: flex-end; padding: 0 .85rem .3rem; gap: 0; }
+        .lk-header-lbl {
+            flex: 0 0 52px;
+            text-align: center;
+            font-size: .62rem;
+            font-weight: 700;
+            color: var(--gray-500);
+            line-height: 1.15;
+        }
+
+        @media(max-width:600px) {
+            .lk-row { flex-direction: column; align-items: stretch; }
+            .lk-opts { justify-content: center; margin-top: .4rem; flex-wrap: wrap; }
+            .lk-opt { flex: 0 0 auto; }
+            .lk-header { display: none; }
+        }
+
+        .counter {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            background: var(--gray-100);
+            padding: .25rem .6rem;
+            border-radius: 20px;
+            font-size: .78rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            margin-bottom: .75rem;
+        }
+        .counter.ok { background: #d1fae5; color: #065f46; }
+
+        .btn {
+            padding: .65rem 1.4rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: .92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+        }
+        .btn:active { transform: scale(.97); }
+        .btn-p { background: var(--primary); color: #fff; }
+        .btn-p:hover { background: var(--primary-dark); box-shadow: var(--shadow); }
+        .btn-s { background: var(--gray-200); color: var(--gray-700); }
+        .btn-s:hover { background: var(--gray-300); }
+        .btn-ok { background: var(--emerald); color: #fff; }
+        .btn-ok:hover { background: #047857; }
+        .btn-danger { background: var(--rose); color: #fff; }
+        .btn-out { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-out:hover { background: var(--primary-light); }
+        .btn-lg { padding: .85rem 2rem; font-size: 1.02rem; }
+        .btn:disabled { opacity: .4; cursor: not-allowed; }
+        .btns { display: flex; justify-content: space-between; margin-top: 1.5rem; gap: 1rem; flex-wrap: wrap; }
+
+        .hidden-panel { max-height: 0; overflow: hidden; transition: max-height .5s ease; }
+        .hidden-panel.open { max-height: 50000px; }
+        .reveal-btn {
+            width: 100%;
+            padding: .9rem;
+            background: linear-gradient(135deg, var(--violet), var(--primary));
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+            font-family: inherit;
+            margin: 1rem 0;
+        }
+        .reveal-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+        .res-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .sc {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 1.1rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+            transition: .2s;
+        }
+        .sc:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+        .sc h4 { font-size: .85rem; color: var(--gray-600); margin-bottom: .2rem; }
+        .sc-val { font-size: 2rem; font-weight: 800; color: var(--gray-900); line-height: 1; }
+        .sc-max { font-size: .9rem; color: var(--gray-400); font-weight: 400; }
+        .sc-bar { background: var(--gray-200); border-radius: 10px; height: 9px; margin: .5rem 0; overflow: hidden; }
+        .sc-bar-in { height: 100%; border-radius: 10px; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+        .badge { display: inline-block; padding: .12rem .45rem; border-radius: 12px; font-size: .72rem; font-weight: 700; }
+        .bg-green { background: #d1fae5; color: #065f46; }
+        .bg-yellow { background: #fef3c7; color: #92400e; }
+        .bg-orange { background: #ffedd5; color: #9a3412; }
+        .bg-red { background: #fee2e2; color: #991b1b; }
+
+        .guide-card { border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1rem; border: 2px solid; }
+        .guide-mild { background: #f0fdf4; border-color: #86efac; }
+        .guide-mod { background: #fefce8; border-color: #fde047; }
+        .guide-high { background: #fef2f2; border-color: #fca5a5; }
+        .guide-card h4 { margin-bottom: .5rem; font-size: 1rem; }
+        .guide-card ul { margin-left: 1.2rem; font-size: .9rem; color: var(--gray-700); }
+        .guide-card ul li { margin-bottom: .3rem; }
+
+        .book-card {
+            background: linear-gradient(135deg, #ccfbf1, #d1fae5);
+            border: 2px solid #34d399;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        .book-card h3 { color: #065f46; margin-bottom: .5rem; }
+        .book-card p { font-size: .9rem; color: #115e59; margin-bottom: 1rem; }
+
+        .consent-box {
+            background: var(--amber-light);
+            border: 2px solid #fbbf24;
+            border-radius: var(--radius-sm);
+            padding: 1.1rem;
+            margin: 1.2rem 0;
+        }
+        .consent-box label {
+            display: flex;
+            gap: .6rem;
+            cursor: pointer;
+            align-items: flex-start;
+            font-size: .9rem;
+        }
+        .consent-box input[type="checkbox"] {
+            margin-top: 3px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .feat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: .75rem;
+            margin: 1.2rem 0;
+        }
+        .feat {
+            text-align: center;
+            padding: 1rem .6rem;
+            background: var(--gray-50);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--gray-200);
+            transition: .2s;
+        }
+        .feat:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow); }
+        .feat .ic { font-size: 1.8rem; margin-bottom: .3rem; }
+        .feat h4 { font-size: .85rem; color: var(--gray-700); }
+        .feat p { font-size: .75rem; color: var(--gray-500); margin-top: .15rem; }
+
+        .club-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: .6rem;
+            margin: 1rem 0;
+        }
+        .club-feat {
+            text-align: center;
+            padding: .8rem;
+            background: #fff;
+            border-radius: var(--radius-sm);
+            border: 1px solid #d1fae5;
+        }
+        .club-feat .ic { font-size: 1.5rem; }
+        .club-feat p { font-size: .78rem; color: var(--gray-600); margin-top: .2rem; }
+
+        .send-status {
+            padding: .6rem 1rem;
+            border-radius: var(--radius-sm);
+            margin: .5rem 0;
+            font-size: .85rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        .send-ok { background: #d1fae5; border: 1px solid #34d399; color: #065f46; }
+        .send-err { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; }
+        .send-loading { background: #dbeafe; border: 1px solid #60a5fa; color: #1e40af; }
+
+        /* Admin Panel Styles */
+        .admin-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.6);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        .admin-overlay.open { display: flex; }
+        .admin-panel {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 2rem;
+            max-width: 960px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            border: 3px solid var(--primary);
+        }
+        .admin-panel h2 { color: var(--primary-dark); margin-bottom: .5rem; }
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: .75rem;
+            margin: 1rem 0;
+        }
+        .admin-stat {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            padding: .75rem;
+            text-align: center;
+        }
+        .admin-stat .val { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+        .admin-stat .lbl { font-size: .75rem; color: var(--gray-500); }
+        .admin-table-wrap {
+            overflow-x: auto;
+            margin: 1rem 0;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            max-height: 350px;
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .76rem;
+        }
+        .admin-table th {
+            background: var(--primary);
+            color: #fff;
+            padding: .45rem .5rem;
+            text-align: left;
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+        .admin-table td {
+            padding: .35rem .5rem;
+            border-bottom: 1px solid var(--gray-100);
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .admin-table tr:nth-child(even) td { background: var(--gray-50); }
+        .admin-table tr:hover td { background: var(--primary-light); }
+        .admin-actions {
+            display: flex;
+            gap: .5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+        .admin-actions .btn { font-size: .85rem; }
+        .admin-detail {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--gray-50);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--gray-200);
+            font-size: .82rem;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        .admin-detail table { width: 100%; border-collapse: collapse; }
+        .admin-detail th, .admin-detail td {
+            padding: .3rem .5rem;
+            border: 1px solid var(--gray-200);
+            text-align: left;
+            font-size: .78rem;
+        }
+        .admin-detail th { background: var(--gray-200); font-weight: 700; }
+
+        @media print {
+            .topnav { position: static; box-shadow: none; }
+            .nav-links { display: none; }
+            .btns, .reveal-btn, .consent-box, .no-print { display: none !important; }
+            .hidden-panel { max-height: none !important; }
+            .page { display: block !important; page-break-inside: avoid; }
+            body { background: #fff; }
+            .admin-overlay { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topnav">
+    <div class="topnav-inner">
+        <h1>🧠 MindSpace <span>| You Are Not Alone</span></h1>
+        <div class="nav-links" id="navLinks"></div>
+    </div>
+    <div class="progress-wrap">
+        <div class="progress-bg"><div class="progress-fill" id="progBar" style="width:0%"></div></div>
+        <div class="progress-label" id="progLabel">Welcome</div>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- ==================== PAGE: WELCOME ==================== -->
+<div class="page active" id="pg-welcome">
+<div class="card">
+    <div class="hero-section">
+        <div class="hero-img-wrap">
+            <img class="hero-img" src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=900&h=400&fit=crop&crop=faces" alt="Smiling teenager" onerror="this.src='https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=900&h=400&fit=crop&crop=faces';this.onerror=null;">
+            <div class="hero-overlay">
+                <p>You may be going through a period of increased stress or emotional pressure. Many teenagers feel this way, and there are ways to feel better.</p>
+                <p><em>"You are not treated as patients, but as peers supporting each other."</em></p>
+                <div class="hero-big">YOU ARE NOT ALONE</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mission-text">
+        <strong>🎯 Our Mission:</strong> Based upon the rising problems of <strong>anxiety, depression, internet addiction, and smartphone addiction</strong>, and their compounding effects on adolescents, we created <strong>MindSpace</strong> to help young people <strong>identify, face, and not ignore their problems</strong>, and help them find probable solutions <strong>without being stigmatized</strong>.
+        <br><br>
+        We know that some websites use one or more of these assessment questionnaires individually. Here, <strong>we gather all 4 in one website</strong> because these issues are deeply related and often lead to each other. Additionally, we combine this <strong>remote assessment and guided solution</strong> with physical activities through the <strong>MindSpace Distress Club</strong>.
+    </div>
+
+    <h3 style="text-align:center;margin:1.5rem 0 .75rem;">🔬 Four Evidence-Based Assessments</h3>
+    <div class="feat-grid">
+        <div class="feat"><div class="ic">😰</div><h4>GAD-7</h4><p>Anxiety Screening</p><p style="font-size:.65rem;color:var(--gray-400);">7 items</p></div>
+        <div class="feat"><div class="ic">😞</div><h4>PHQ-9</h4><p>Depression Screening</p><p style="font-size:.65rem;color:var(--gray-400);">9 items</p></div>
+        <div class="feat"><div class="ic">🌐</div><h4>IAT</h4><p>Internet Use</p><p style="font-size:.65rem;color:var(--gray-400);">20 items</p></div>
+        <div class="feat"><div class="ic">📱</div><h4>SAS-SV</h4><p>Smartphone Use</p><p style="font-size:.65rem;color:var(--gray-400);">10 items</p></div>
+    </div>
+
+    <h3 style="text-align:center;margin:1.5rem 0 .75rem;">🏠 MindSpace Distress Club</h3>
+    <div class="alert alert-success">A safe, non-judgmental school space where you can decompress and find support.</div>
+    <div class="club-features">
+        <div class="club-feat"><div class="ic">🧩</div><p>Fidget Toys</p></div>
+        <div class="club-feat"><div class="ic">🎨</div><p>Coloring Books</p></div>
+        <div class="club-feat"><div class="ic">🤫</div><p>Quiet Zones</p></div>
+        <div class="club-feat"><div class="ic">🫁</div><p>Breathing Exercises</p></div>
+        <div class="club-feat"><div class="ic">🤝</div><p>Peer Support</p></div>
+        <div class="club-feat"><div class="ic">🧘</div><p>Grounding Activities</p></div>
+    </div>
+
+    <div class="alert alert-info">🔒 <strong>Completely Anonymous:</strong> No names required. Scores are hidden by default — you choose what to view. Data is used for research purposes only.</div>
+    <div class="alert alert-purple">⏱️ Takes approximately <strong>10–15 minutes</strong>. There are <strong>46 screening items</strong> plus demographics. Answer honestly — there are no right or wrong answers.</div>
+
+    <div class="consent-box">
+        <label>
+            <input type="checkbox" id="consent1" onchange="checkConsent()">
+            <span><strong>I understand</strong> this is an anonymous self-assessment tool, NOT a clinical diagnosis. My responses are confidential. I participate voluntarily. I am at least 13 years old or have parental permission. Data may be used for research purposes in anonymized form.</span>
+        </label>
+    </div>
+
+    <div style="text-align:center">
+        <button class="btn btn-p btn-lg" id="startBtn" onclick="startApp()" disabled>🚀 Begin Self-Assessment</button>
+    </div>
+</div>
+</div>
+
+<!-- ==================== PAGE: DEMOGRAPHICS ==================== -->
+<div class="page" id="pg-demo">
+<div class="card">
+    <h2>📋 About You</h2>
+    <p class="desc">This information helps us understand patterns. <strong>No identifying information is collected.</strong></p>
+    <div class="frow">
+        <div class="fg"><label>Anonymous ID</label><input type="text" id="d_id" readonly style="background:var(--gray-50)"></div>
+        <div class="fg"><label>Date</label><input type="date" id="d_date"></div>
+    </div>
+    <div class="frow">
+        <div class="fg"><label>Age <span class="req">*</span></label><input type="number" id="d_age" min="10" max="25" placeholder="e.g., 15"></div>
+        <div class="fg"><label>Sex <span class="req">*</span></label>
+            <select id="d_sex"><option value="">-- Select --</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select>
+        </div>
+    </div>
+    <div class="frow">
+        <div class="fg"><label>Race/Ethnicity</label>
+            <select id="d_race"><option value="">-- Select --</option><option>Asian</option><option>Black/African</option><option>Hispanic/Latino</option><option>White/Caucasian</option><option>Middle Eastern</option><option>Indigenous</option><option>Mixed/Multiple</option><option>Other</option><option>Prefer not to say</option></select>
+        </div>
+        <div class="fg"><label>Grade/Year</label>
+            <select id="d_grade"><option value="">-- Select --</option><option>Year 7</option><option>Year 8</option><option>Year 9</option><option>Year 10</option><option>Year 11</option><option>Year 12</option><option>University</option></select>
+        </div>
+    </div>
+    <div class="frow">
+        <div class="fg"><label>Average Daily Screen Time <span class="req">*</span></label>
+            <select id="d_screen"><option value="">-- Select --</option><option>Less than 1 hour</option><option>1-2 hours</option><option>2-4 hours</option><option>4-6 hours</option><option>6-8 hours</option><option>More than 8 hours</option></select>
+        </div>
+        <div class="fg"><label>Average Sleep Per Night <span class="req">*</span></label>
+            <select id="d_sleep"><option value="">-- Select --</option><option>Less than 5 hours</option><option>5-6 hours</option><option>6-7 hours</option><option>7-8 hours</option><option>8-9 hours</option><option>More than 9 hours</option></select>
+        </div>
+    </div>
+    <div class="fg"><label>Study Patterns</label>
+        <select id="d_study"><option value="">-- Select --</option><option>I rarely study</option><option>I study only before exams</option><option>I study a few times per week</option><option>I study daily</option><option>I study multiple hours daily</option></select>
+    </div>
+    <div class="btns">
+        <button class="btn btn-s" onclick="go('welcome')">← Back</button>
+        <button class="btn btn-p" onclick="validateDemo()">Continue to GAD-7 →</button>
+    </div>
+</div>
+</div>
+
+<!-- ==================== PAGE: GAD-7 ==================== -->
+<div class="page" id="pg-gad7">
+<div class="card">
+    <h2>😰 GAD-7: Generalized Anxiety Disorder Scale</h2>
+    <p class="desc"><strong>Over the last 2 weeks</strong>, how often have you been bothered by the following problems?</p>
+    <div class="alert alert-info">📖 Developed by Spitzer, Kroenke, Williams, & Löwe (2006). All copyrights reserved to the questionnaire owners.</div>
+    <div id="gad7Counter" class="counter">0 / 7</div>
+    <div id="gad7Q"></div>
+    <div class="btns">
+        <button class="btn btn-s" onclick="go('demo')">← Back</button>
+        <button class="btn btn-p" onclick="go('phq9')">Continue to PHQ-9 →</button>
+    </div>
+</div>
+</div>
+
+<!-- ==================== PAGE: PHQ-9 ==================== -->
+<div class="page" id="pg-phq9">
+<div class="card">
+    <h2>😞 PHQ-9: Patient Health Questionnaire</h2>
+    <p class="desc"><strong>Over the last 2 weeks</strong>, how often have you been bothered by the following problems?</p>
+    <div class="alert alert-info">📖 Developed by Kroenke, Spitzer, & Williams (2001). All copyrights reserved to the questionnaire owners.</div>
+    <div id="phq9Counter" class="counter">0 / 9</div>
+    <div id="phq9Q"></div>
+    <div class="btns">
+        <button class="btn btn-s" onclick="go('gad7')">← Back</button>
+        <button class="btn btn-p" onclick="go('iat')">Continue to IAT →</button>
+    </div>
+</div>
+</div>
+
+<!-- ==================== PAGE: IAT ==================== -->
+<div class="page" id="pg-iat">
+<div class="card">
+    <h2>🌐 Internet Addiction Test (IAT)</h2>
+    <p class="desc">Select the response that best represents how frequently you experience each situation.</p>
+    <div class="alert alert-info">📖 Developed by Dr. Kimberly Young (1998). All copyrights reserved to the questionnaire owners.</div>
+    <div id="iatCounter" class="counter">0 / 20</div>
+    <div id="iatQ"></div>
+    <div class="btns">
+        <button class="btn btn-s" onclick="go('phq9')">← Back</button>
+        <button class="btn btn-p" onclick="go('sassv')">Continue to SAS-SV →</button>
+    </div>
+</div>
+</div>
+
+<!-- ==================== PAGE: SAS-SV ==================== -->
+<div class="page" id="pg-sassv">
+<div class="card">
+    <h2>📱 Smartphone Addiction Scale – Short Version (SAS-SV)</h2>
+    <p class="desc">Please indicate how much you agree with each statement about your smartphone use.</p>
+    <div class="alert alert-info">📖 Developed by Kwon et al. (2013). Clinical cutoff: Males ≥ 31, Females ≥ 33. All copyrights reserved to the questionnaire owners.</div>
+    <div id="sassvCounter" class="counter">0 / 10</div>
+    <div id="sassvQ"></div>
+    <div class="btns">
+        <button class="btn btn-s" onclick="go('iat')">← Back</button>
+        <button class="btn btn-ok btn-lg" onclick="calcResults()">📊 Submit & Get Results</button>
+    </div>
+</div>
+</div>
+
+<!-- ==================== PAGE: RESULTS ==================== -->
+<div class="page" id="pg-results">
+<div class="card">
+    <h2>📊 Your Results</h2>
+    <div class="alert alert-warn">⚠️ <strong>Important:</strong> These are screening tools, NOT clinical diagnoses. Scores are for self-awareness only.</div>
+    <div class="alert alert-info">Your assessment is complete. Your scores are <strong>hidden by default</strong>. Click below if you'd like to see them.</div>
+
+    <div id="sendStatus1"></div>
+
+    <button class="reveal-btn" id="revBtn" onclick="toggleReveal()">🔓 Show My Scores & Details</button>
+    <div class="hidden-panel" id="hiddenP">
+        <div id="resSummary"></div>
+        <div id="resDetail"></div>
+    </div>
+
+    <div id="guidance"></div>
+
+    <div class="book-card">
+        <h3>🏠 Visit the MindSpace Distress Club</h3>
+        <p>Our safe space at school has fidget toys, coloring books, quiet zones, breathing exercises, and peer support.</p>
+        <button class="btn btn-ok btn-lg" onclick="go('booking')">📅 Reserve a Room Visit</button>
+    </div>
+
+    <div style="text-align:center;margin-top:1rem" class="no-print">
+        <button class="btn btn-out" onclick="window.print()">🖨️ Print My Results</button>
+    </div>
+
+    <div style="text-align:center;margin-top:1.5rem" class="no-print">
+        <button class="btn btn-p btn-lg" onclick="go('eval')">📝 Complete MindSpace Evaluation →</button>
+    </div>
+</div>
+</div>
+
+<!-- ==================== PAGE: BOOKING ==================== -->
+<div class="page" id="pg-booking">
+<div class="card">
+    <h2>📅 Reserve a MindSpace Distress Club Visit</h2>
+    <p class="desc">Book a time to visit our safe, non-judgmental space. Completely optional and anonymous.</p>
+    <div class="club-features">
+        <div class="club-feat"><div class="ic">🧩</div><p>Fidget Toys</p></div>
+        <div class="club-feat"><div class="ic">🎨</div><p>Coloring Books</p></div>
+        <div class="club-feat"><div class="ic">🤫</div><p>Quiet Zone</p></div>
+        <div class="club-feat"><div class="ic">🫁</div><p>Breathing Exercises</p></div>
+        <div class="club-feat"><div class="ic">🌿</div><p>Grounding Activities</p></div>
+        <div class="club-feat"><div class="ic">🤝</div><p>Peer Support</p></div>
+    </div>
+    <div class="alert alert-success">💡 <strong>QR codes</strong> are available in the MindSpace rooms to access this website for optional self-check.</div>
+    <div class="frow">
+        <div class="fg"><label>Preferred Date</label><input type="date" id="b_date"></div>
+        <div class="fg"><label>Preferred Time</label>
+            <select id="b_time"><option value="">-- Select --</option><option>Morning Break</option><option>Lunch Break</option><option>After School (3-4pm)</option><option>After School (4-5pm)</option></select>
+        </div>
+    </div>
+    <div class="fg"><label>Anything you'd like us to know? (optional)</label><textarea id="b_note" placeholder="Completely optional..."></textarea></div>
+    <div style="text-align:center">
+        <button class="btn btn-ok btn-lg" onclick="bookRoom()">✅ Reserve My Spot</button>
+    </div>
+    <div id="bookConfirm" style="display:none;margin-top:1rem"></div>
+    <div class="btns">
+        <button class="btn btn-s" onclick="go('results')">← Back to Results</button>
+        <button class="btn btn-p" onclick="go('eval')">📝 MindSpace Evaluation →</button>
+    </div>
+</div>
+</div>
+
+<!-- ==================== PAGE: EVALUATION ==================== -->
+<div class="page" id="pg-eval">
+<div class="card">
+    <h2>📝 MindSpace Evaluation Questionnaire</h2>
+    <p class="desc">This 8-section questionnaire is <strong>anonymous</strong>. Please answer honestly based on your experience using the MindSpace website and/or visiting the MindSpace Distress Club.</p>
+    <div class="alert alert-info">Response Scale for Sections A–G: 1 = Strongly Disagree, 2 = Disagree, 3 = Neutral, 4 = Agree, 5 = Strongly Agree</div>
+    <div id="evalCounter" class="counter">0 / 0</div>
+    <div id="evalQ"></div>
+    <div class="btns">
+        <button class="btn btn-s" onclick="go('results')">← Back</button>
+        <button class="btn btn-ok btn-lg" onclick="submitEval()">✅ Submit Evaluation</button>
+    </div>
+</div>
+</div>
+
+<!-- ==================== PAGE: EVAL RESULTS ==================== -->
+<div class="page" id="pg-evalresults">
+<div class="card">
+    <h2>🎉 Thank You!</h2>
+    <div class="alert alert-success">✅ Your MindSpace Evaluation has been submitted. Thank you for your honest feedback — it helps us improve!</div>
+
+    <div id="sendStatus2"></div>
+
+    <div id="evalResContent"></div>
+
+    <div style="text-align:center;margin-top:1.5rem" class="no-print">
+        <button class="btn btn-out" onclick="window.print()">🖨️ Print My Evaluation</button>
+    </div>
+
+    <div style="text-align:center;margin-top:1.5rem" class="no-print">
+        <button class="btn btn-danger" onclick="resetAll()">🔄 Start New Assessment</button>
+    </div>
+</div>
+</div>
+
+</div><!-- /container -->
+
+<!-- ==================== ADMIN PANEL OVERLAY ==================== -->
+<div class="admin-overlay" id="adminOverlay">
+    <div class="admin-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;flex-wrap:wrap;gap:.5rem">
+            <h2>🔐 Admin Panel — Response Data</h2>
+            <button class="btn btn-s" onclick="closeAdmin()">✕ Close</button>
+        </div>
+        <div class="alert alert-info" style="margin-bottom:.75rem">Press <strong>Ctrl+Shift+A</strong> to toggle this panel. All responses stored in this browser are shown below. Students cannot see this panel.</div>
+
+        <div id="adminStats" class="admin-stats"></div>
+
+        <div class="admin-actions" id="adminActions">
+            <button class="btn btn-ok" onclick="downloadCSV()">📥 Download All as CSV</button>
+            <button class="btn btn-p" onclick="downloadJSON()">📥 Download as JSON</button>
+            <button class="btn btn-danger" onclick="clearLocalData()">🗑️ Clear Local Data</button>
+        </div>
+
+        <div id="adminTableWrap" class="admin-table-wrap"></div>
+        <div id="adminDetail"></div>
+    </div>
+</div>
+
+<script>
+// ============================================================
+//  CONFIGURATION
+// ============================================================
+const STORAGE_KEY = 'mindspace_responses';
+
+// ============================================================
+//  QUESTIONNAIRE DATA
+// ============================================================
+
+const GAD7_ITEMS = [
+    "Feeling nervous, anxious, or on edge",
+    "Not being able to stop or control worrying",
+    "Worrying too much about different things",
+    "Trouble relaxing",
+    "Being so restless that it's hard to sit still",
+    "Becoming easily annoyed or irritable",
+    "Feeling afraid, as if something awful might happen"
+];
+const GAD7_LABELS = ["Not at all","Several days","More than half the days","Nearly every day"];
+const GAD7_VALUES = [0,1,2,3];
+
+const PHQ9_ITEMS = [
+    "Little interest or pleasure in doing things",
+    "Feeling down, depressed, or hopeless",
+    "Trouble falling or staying asleep, or sleeping too much",
+    "Feeling tired or having little energy",
+    "Poor appetite or overeating",
+    "Feeling bad about yourself — or that you are a failure or have let yourself or your family down",
+    "Trouble concentrating on things, such as reading the newspaper or watching television",
+    "Moving or speaking so slowly that other people could have noticed? Or the opposite — being so fidgety or restless that you have been moving around a lot more than usual",
+    "Thoughts that you would be better off dead, or of hurting yourself in some way"
+];
+const PHQ9_LABELS = ["Not at all","Several days","More than half the days","Nearly every day"];
+const PHQ9_VALUES = [0,1,2,3];
+
+const IAT_ITEMS = [
+    "How often do you find that you stay online longer than you intended?",
+    "How often do you neglect household chores to spend more time online?",
+    "How often do you prefer the excitement of the Internet to intimacy with your partner/friends?",
+    "How often do you form new relationships with fellow online users?",
+    "How often do others in your life complain to you about the amount of time you spend online?",
+    "How often do your grades or school work suffer because of the amount of time you spend online?",
+    "How often do you check your email/social media before something else that you need to do?",
+    "How often does your job performance or productivity suffer because of the Internet?",
+    "How often do you become defensive or secretive when anyone asks you what you do online?",
+    "How often do you block out disturbing thoughts about your life with soothing thoughts of the Internet?",
+    "How often do you find yourself anticipating when you will go online again?",
+    "How often do you fear that life without the Internet would be boring, empty, and joyless?",
+    "How often do you snap, yell, or act annoyed if someone bothers you while you are online?",
+    "How often do you lose sleep due to being online late at night?",
+    "How often do you feel preoccupied with the Internet when offline, or fantasize about being online?",
+    "How often do you find yourself saying 'just a few more minutes' when online?",
+    "How often do you try to cut down the amount of time you spend online and fail?",
+    "How often do you try to hide how long you've been online?",
+    "How often do you choose to spend more time online over going out with others?",
+    "How often do you feel depressed, moody, or nervous when you are offline, which goes away once you are back online?"
+];
+const IAT_LABELS = ["Does not apply","Rarely","Occasionally","Frequently","Often","Always"];
+const IAT_VALUES = [0,1,2,3,4,5];
+
+const SASSV_ITEMS = [
+    "Missing planned work due to smartphone use",
+    "Having a hard time concentrating in class, while doing assignments, or while working due to smartphone use",
+    "Feeling pain in the wrists or at the back of the neck while using a smartphone",
+    "Won't be able to stand not having a smartphone",
+    "Feeling impatient and fretful when I am not holding my smartphone",
+    "Having my smartphone in my mind even when I am not using it",
+    "I will never give up using my smartphone even when my daily life is already greatly affected by it",
+    "Constantly checking my smartphone so as not to miss conversations between other people on Twitter or Facebook",
+    "Using my smartphone longer than I had intended",
+    "The people around me tell me that I use my smartphone too much"
+];
+const SASSV_LABELS = ["Strongly disagree","Disagree","Weakly disagree","Weakly agree","Agree","Strongly agree"];
+const SASSV_VALUES = [1,2,3,4,5,6];
+
+const EVAL_SECTIONS = [
+    { id:"A", title:"Section A: Mental Health Awareness", color:"blue", type:"likert5",
+      items:["I understand my mental health better after using MindSpace.","I can recognize signs of stress, anxiety, or low mood in myself.","I am more aware of how my screen use affects my mental health.","The platform helped me identify problems I was not aware of before."] },
+    { id:"B", title:"Section B: Coping Strategies", color:"green", type:"likert5",
+      items:["I learned useful ways to manage stress or anxiety.","I have tried at least one strategy suggested by MindSpace.","The suggested techniques (e.g., breathing, sleep tips) are helpful.","I feel more able to handle difficult emotions."] },
+    { id:"C", title:"Section C: Help-Seeking Behavior", color:"teal", type:"likert5",
+      items:["I feel more comfortable asking for help when needed.","I would consider talking to a friend, teacher, or counselor.","MindSpace encouraged me to not ignore my problems.","I feel less alone in what I am experiencing."] },
+    { id:"D", title:"Section D: Comfort & Stigma", color:"violet", type:"likert5",
+      items:["I felt safe answering the questions honestly.","I did not feel judged while using the platform.","The anonymous design made me more comfortable.","I would not feel comfortable using this if my identity was required.","The feedback felt supportive rather than labeling."] },
+    { id:"E", title:"Section E: Digital Behavior Awareness", color:"amber", type:"likert5",
+      items:["I think my internet or smartphone use affects my mood.","I use my phone/internet more when I feel stressed or anxious.","Reducing screen time could improve my mental health."] },
+    { id:"F", title:"Section F: MindSpace Distress Club (Physical Space)", color:"rose", type:"conditional",
+      items_visited:["The MindSpace room helped me feel calmer.","I felt comfortable in the environment.","The activities (coloring, quiet space, etc.) helped me relax.","I would visit the MindSpace room again.","The combination of website + room is helpful."],
+      item_not_visited:"I would like to try the MindSpace room in the future." },
+    { id:"G", title:"Section G: Overall Satisfaction & Impact", color:"sky", type:"likert5",
+      items:["Overall, MindSpace was helpful to me.","I would recommend this to other students.","This platform should be available in schools."] },
+    { id:"H", title:"Section H: Short Optional Questions", color:"green", type:"open",
+      items:["What did you like most about MindSpace?","What would you improve?","Did anything make you uncomfortable?"] }
+];
+const EVAL_LIKERT5_LABELS = ["Strongly Disagree","Disagree","Neutral","Agree","Strongly Agree"];
+const EVAL_LIKERT5_VALUES = [1,2,3,4,5];
+
+// ============================================================
+//  NAVIGATION
+// ============================================================
+
+const PAGES = ['welcome','demo','gad7','phq9','iat','sassv','results','booking','eval','evalresults'];
+const PAGE_LABELS = ['Welcome','Demographics','GAD-7','PHQ-9','IAT','SAS-SV','Results','Booking','Evaluation','Summary'];
+const PAGE_PROGRESS = [0,10,25,40,60,80,95,95,98,100];
+
+let currentPage = 'welcome';
+let scores = {};
+let currentData = {};
+
+function go(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const el = document.getElementById('pg-'+page);
+    if(el){ el.classList.add('active'); currentPage=page; updateNav(); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+function updateNav() {
+    const idx = PAGES.indexOf(currentPage);
+    document.getElementById('progBar').style.width = (PAGE_PROGRESS[idx]||0)+'%';
+    document.getElementById('progLabel').textContent = PAGE_LABELS[idx]||'';
+    const nav = document.getElementById('navLinks'); nav.innerHTML='';
+    PAGES.forEach((p,i)=>{ const b=document.createElement('button'); b.className='nav-link'+(p===currentPage?' active':''); b.textContent=PAGE_LABELS[i]; b.onclick=()=>go(p); nav.appendChild(b); });
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+
+function checkConsent(){ document.getElementById('startBtn').disabled=!document.getElementById('consent1').checked; }
+function startApp(){
+    document.getElementById('d_id').value='MS-'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).substr(2,4).toUpperCase();
+    document.getElementById('d_date').value=new Date().toISOString().split('T')[0];
+    go('demo');
+}
+function validateDemo(){
+    const age=document.getElementById('d_age').value, sex=document.getElementById('d_sex').value, screen=document.getElementById('d_screen').value, sleep=document.getElementById('d_sleep').value;
+    if(!age||!sex||!screen||!sleep){alert('Please fill in all required fields (marked with *).');return;}
+    if(age<10||age>25){alert('Please enter a valid age between 10 and 25.');return;}
+    go('gad7');
+}
+
+// ============================================================
+//  QUESTIONNAIRE RENDERING
+// ============================================================
+
+function renderLikert(containerId,prefix,items,labels,values,counterEl){
+    const c=document.getElementById(containerId); let h='<div class="lk-header"><div style="flex:1"></div>';
+    labels.forEach(l=>h+=`<div class="lk-header-lbl">${l}</div>`); h+='</div>';
+    items.forEach((item,i)=>{ const qid=prefix+'_'+i;
+        h+=`<div class="qi" id="${qid}_wrap"><div class="lk-row"><div class="lk-text"><div class="qi-text"><span class="qi-num">${i+1}.</span><span>${item}</span></div></div><div class="lk-opts">`;
+        values.forEach((v,vi)=>{ h+=`<div class="lk-opt"><input type="radio" name="${qid}" id="${qid}_${vi}" value="${v}" onchange="markDone('${qid}_wrap','${prefix}',${items.length},'${counterEl}')"><label for="${qid}_${vi}" title="${labels[vi]}">${v}</label></div>`; });
+        h+='</div></div></div>'; }); c.innerHTML=h;
+}
+function markDone(wrapId,prefix,total,counterEl){
+    document.getElementById(wrapId).classList.add('done');
+    const answered=document.querySelectorAll(`input[name^="${prefix}_"]:checked`).length;
+    const counter=document.getElementById(counterEl); counter.textContent=answered+' / '+total;
+    if(answered>=total)counter.classList.add('ok');else counter.classList.remove('ok');
+}
+function getScore(prefix,count){
+    let total=0,answered=0,itemScores=[];
+    for(let i=0;i<count;i++){ const sel=document.querySelector(`input[name="${prefix}_${i}"]:checked`);
+        if(sel){const v=parseInt(sel.value);total+=v;answered++;itemScores.push(v);}else itemScores.push(''); }
+    return {total,answered,itemScores};
+}
+function buildAll(){
+    renderLikert('gad7Q','gad7',GAD7_ITEMS,GAD7_LABELS,GAD7_VALUES,'gad7Counter');
+    renderLikert('phq9Q','phq9',PHQ9_ITEMS,PHQ9_LABELS,PHQ9_VALUES,'phq9Counter');
+    renderLikert('iatQ','iat',IAT_ITEMS,IAT_LABELS,IAT_VALUES,'iatCounter');
+    renderLikert('sassvQ','sassv',SASSV_ITEMS,SASSV_LABELS,SASSV_VALUES,'sassvCounter');
+    buildEval();
+}
+
+// ============================================================
+//  EVALUATION BUILDER
+// ============================================================
+
+function buildEval(){
+    const container=document.getElementById('evalQ'); let html='';
+    EVAL_SECTIONS.forEach(sec=>{
+        html+=`<div class="qsec-header ${sec.color}">📌 ${sec.title}</div>`;
+        if(sec.type==='likert5'){
+            html+='<div class="lk-header"><div style="flex:1"></div>';
+            EVAL_LIKERT5_LABELS.forEach(l=>html+=`<div class="lk-header-lbl">${l}</div>`); html+='</div>';
+            sec.items.forEach((item,qi)=>{ const qid=`eval_${sec.id}_${qi}`;
+                html+=`<div class="qi" id="${qid}_wrap"><div class="lk-row"><div class="lk-text"><div class="qi-text"><span class="qi-num">${qi+1}.</span><span>${item}</span></div></div><div class="lk-opts">`;
+                EVAL_LIKERT5_VALUES.forEach((v,vi)=>{ html+=`<div class="lk-opt"><input type="radio" name="${qid}" id="${qid}_${vi}" value="${v}" onchange="markEvalDone('${qid}_wrap')"><label for="${qid}_${vi}" title="${EVAL_LIKERT5_LABELS[vi]}">${v}</label></div>`; });
+                html+='</div></div></div>'; });
+        } else if(sec.type==='conditional'){
+            html+=`<div class="fg" style="margin:1rem 0"><label>Did you visit the MindSpace Distress Club room?</label><select id="eval_F_visited" onchange="toggleSectionF()"><option value="">-- Select --</option><option value="yes">Yes, I visited</option><option value="no">No, I have not visited</option></select></div>`;
+            html+=`<div id="eval_F_yes" style="display:none">`;
+            html+='<div class="lk-header"><div style="flex:1"></div>'; EVAL_LIKERT5_LABELS.forEach(l=>html+=`<div class="lk-header-lbl">${l}</div>`); html+='</div>';
+            sec.items_visited.forEach((item,qi)=>{ const qid=`eval_F_v_${qi}`;
+                html+=`<div class="qi" id="${qid}_wrap"><div class="lk-row"><div class="lk-text"><div class="qi-text"><span class="qi-num">${qi+1}.</span><span>${item}</span></div></div><div class="lk-opts">`;
+                EVAL_LIKERT5_VALUES.forEach((v,vi)=>{ html+=`<div class="lk-opt"><input type="radio" name="${qid}" id="${qid}_${vi}" value="${v}" onchange="markEvalDone('${qid}_wrap')"><label for="${qid}_${vi}" title="${EVAL_LIKERT5_LABELS[vi]}">${v}</label></div>`; });
+                html+='</div></div></div>'; }); html+='</div>';
+            html+=`<div id="eval_F_no" style="display:none">`;
+            html+='<div class="lk-header"><div style="flex:1"></div>'; EVAL_LIKERT5_LABELS.forEach(l=>html+=`<div class="lk-header-lbl">${l}</div>`); html+='</div>';
+            const qid_nv='eval_F_nv_0';
+            html+=`<div class="qi" id="${qid_nv}_wrap"><div class="lk-row"><div class="lk-text"><div class="qi-text"><span class="qi-num">1.</span><span>${sec.item_not_visited}</span></div></div><div class="lk-opts">`;
+            EVAL_LIKERT5_VALUES.forEach((v,vi)=>{ html+=`<div class="lk-opt"><input type="radio" name="${qid_nv}" id="${qid_nv}_${vi}" value="${v}" onchange="markEvalDone('${qid_nv}_wrap')"><label for="${qid_nv}_${vi}" title="${EVAL_LIKERT5_LABELS[vi]}">${v}</label></div>`; });
+            html+='</div></div></div></div>';
+        } else if(sec.type==='open'){
+            sec.items.forEach((item,qi)=>{ html+=`<div class="fg"><label>${qi+1}. ${item}</label><textarea id="eval_H_${qi}" placeholder="Your answer (optional)..."></textarea></div>`; });
+        }
+    }); container.innerHTML=html; updateEvalCounter();
+}
+function toggleSectionF(){
+    const val=document.getElementById('eval_F_visited').value;
+    document.getElementById('eval_F_yes').style.display=val==='yes'?'block':'none';
+    document.getElementById('eval_F_no').style.display=val==='no'?'block':'none';
+    updateEvalCounter();
+}
+function markEvalDone(wrapId){ document.getElementById(wrapId).classList.add('done'); updateEvalCounter(); }
+function updateEvalCounter(){
+    let total=0,done=0;
+    ['A','B','C','D','E','G'].forEach(sid=>{ const sec=EVAL_SECTIONS.find(s=>s.id===sid);
+        if(sec)sec.items.forEach((_,qi)=>{total++;if(document.querySelector(`input[name="eval_${sid}_${qi}"]:checked`))done++;}); });
+    const fv=document.getElementById('eval_F_visited')?document.getElementById('eval_F_visited').value:'';
+    if(fv==='yes')EVAL_SECTIONS.find(s=>s.id==='F').items_visited.forEach((_,qi)=>{total++;if(document.querySelector(`input[name="eval_F_v_${qi}"]:checked`))done++;});
+    else if(fv==='no'){total++;if(document.querySelector('input[name="eval_F_nv_0"]:checked'))done++;}
+    const c=document.getElementById('evalCounter'); c.textContent=done+' / '+total;
+    if(done>=total&&total>0)c.classList.add('ok');else c.classList.remove('ok');
+}
+
+// ============================================================
+//  SCORING
+// ============================================================
+
+function getGAD7Level(s){
+    if(s<=4)return{level:'Minimal Anxiety',severity:'mild',badge:'bg-green',color:'#059669'};
+    if(s<=9)return{level:'Mild Anxiety',severity:'mild',badge:'bg-yellow',color:'#d97706'};
+    if(s<=14)return{level:'Moderate Anxiety',severity:'moderate',badge:'bg-orange',color:'#ea580c'};
+    return{level:'Severe Anxiety',severity:'high',badge:'bg-red',color:'#dc2626'};
+}
+function getPHQ9Level(s){
+    if(s<=4)return{level:'Minimal Depression',severity:'mild',badge:'bg-green',color:'#059669'};
+    if(s<=9)return{level:'Mild Depression',severity:'mild',badge:'bg-yellow',color:'#d97706'};
+    if(s<=14)return{level:'Moderate Depression',severity:'moderate',badge:'bg-orange',color:'#ea580c'};
+    if(s<=19)return{level:'Moderately Severe Depression',severity:'high',badge:'bg-red',color:'#dc2626'};
+    return{level:'Severe Depression',severity:'high',badge:'bg-red',color:'#dc2626'};
+}
+function getIATLevel(s){
+    if(s<=20)return{level:'Normal Internet Use',severity:'mild',badge:'bg-green',color:'#059669'};
+    if(s<=49)return{level:'Mild Internet Overuse',severity:'mild',badge:'bg-yellow',color:'#d97706'};
+    if(s<=79)return{level:'Moderate Internet Overuse',severity:'moderate',badge:'bg-orange',color:'#ea580c'};
+    return{level:'Severe Internet Addiction',severity:'high',badge:'bg-red',color:'#dc2626'};
+}
+function getSASSVLevel(s,sex){
+    const cutoff=sex==='Female'?33:31;
+    if(s<cutoff)return{level:'Below Cutoff (Normal Use)',severity:'mild',badge:'bg-green',color:'#059669',cutoff};
+    return{level:'At Risk (Above Cutoff)',severity:'moderate',badge:'bg-red',color:'#dc2626',cutoff};
+}
+
+function calcResults(){
+    const gad7=getScore('gad7',7), phq9=getScore('phq9',9), iat=getScore('iat',20), sassv=getScore('sassv',10);
+    const sex=document.getElementById('d_sex').value;
+
+    scores = {
+        gad7:{...gad7,...getGAD7Level(gad7.total),max:21},
+        phq9:{...phq9,...getPHQ9Level(phq9.total),max:27},
+        iat:{...iat,...getIATLevel(iat.total),max:100},
+        sassv:{...sassv,...getSASSVLevel(sassv.total,sex),max:60}
+    };
+
+    currentData = {
+        id:document.getElementById('d_id').value,
+        timestamp:new Date().toISOString(),
+        date:document.getElementById('d_date').value,
+        age:document.getElementById('d_age').value,
+        sex:sex,
+        race:document.getElementById('d_race').value,
+        grade:document.getElementById('d_grade').value,
+        screenTime:document.getElementById('d_screen').value,
+        sleep:document.getElementById('d_sleep').value,
+        study:document.getElementById('d_study').value
+    };
+
+    gad7.itemScores.forEach((v,i)=>currentData[`GAD7_Q${i+1}`]=v);
+    currentData.GAD7_Total=gad7.total; currentData.GAD7_Level=scores.gad7.level;
+    phq9.itemScores.forEach((v,i)=>currentData[`PHQ9_Q${i+1}`]=v);
+    currentData.PHQ9_Total=phq9.total; currentData.PHQ9_Level=scores.phq9.level;
+    iat.itemScores.forEach((v,i)=>currentData[`IAT_Q${i+1}`]=v);
+    currentData.IAT_Total=iat.total; currentData.IAT_Level=scores.iat.level;
+    sassv.itemScores.forEach((v,i)=>currentData[`SASSV_Q${i+1}`]=v);
+    currentData.SASSV_Total=sassv.total; currentData.SASSV_Level=scores.sassv.level; currentData.SASSV_Cutoff=scores.sassv.cutoff;
+    currentData.submissionType='Assessment';
+
+    let summaryHTML='<div class="res-grid">';
+    [['😰 GAD-7 (Anxiety)',scores.gad7],['😞 PHQ-9 (Depression)',scores.phq9],['🌐 IAT (Internet)',scores.iat],['📱 SAS-SV (Smartphone)',scores.sassv]].forEach(([t,d])=>{
+        const pct=Math.round((d.total/d.max)*100);
+        summaryHTML+=`<div class="sc" style="border-left-color:${d.color}"><h4>${t}</h4><div class="sc-val">${d.total} <span class="sc-max">/ ${d.max}</span></div><div class="sc-bar"><div class="sc-bar-in" style="width:${pct}%;background:${d.color}"></div></div><div><span class="badge ${d.badge}">${d.level}</span></div></div>`;
+    }); summaryHTML+='</div>';
+    document.getElementById('resSummary').innerHTML=summaryHTML;
+
+    let detailHTML='<h3 style="margin:1rem 0 .5rem">📋 Item-by-Item Responses</h3>';
+    detailHTML+=buildItemTable('GAD-7','gad7',GAD7_ITEMS,GAD7_LABELS,GAD7_VALUES,7);
+    detailHTML+=buildItemTable('PHQ-9','phq9',PHQ9_ITEMS,PHQ9_LABELS,PHQ9_VALUES,9);
+    detailHTML+=buildItemTable('IAT','iat',IAT_ITEMS,IAT_LABELS,IAT_VALUES,20);
+    detailHTML+=buildItemTable('SAS-SV','sassv',SASSV_ITEMS,SASSV_LABELS,SASSV_VALUES,10);
+    document.getElementById('resDetail').innerHTML=detailHTML;
+
+    buildGuidance();
+
+    // Save locally
+    saveResponse(currentData);
+    document.getElementById('sendStatus1').innerHTML=`<div class="send-status send-ok">✅ Your responses have been saved securely.</div>`;
+
+    go('results');
+}
+
+function buildItemTable(title,prefix,items,labels,values,count){
+    let html=`<h4 style="margin:1rem 0 .3rem">${title}</h4><table style="width:100%;border-collapse:collapse;font-size:.8rem;margin-bottom:1rem"><tr style="background:var(--gray-100)"><th style="padding:.4rem;border:1px solid var(--gray-200);width:30px">#</th><th style="padding:.4rem;border:1px solid var(--gray-200)">Item</th><th style="padding:.4rem;border:1px solid var(--gray-200);text-align:center;width:70px">Score</th><th style="padding:.4rem;border:1px solid var(--gray-200)">Response</th></tr>`;
+    for(let i=0;i<count;i++){ const sel=document.querySelector(`input[name="${prefix}_${i}"]:checked`);
+        const val=sel?parseInt(sel.value):'-'; const valIdx=sel?values.indexOf(parseInt(sel.value)):-1; const label=valIdx>=0?labels[valIdx]:'Not answered';
+        html+=`<tr><td style="padding:.4rem;border:1px solid var(--gray-200)">${i+1}</td><td style="padding:.4rem;border:1px solid var(--gray-200)">${items[i]}</td><td style="padding:.4rem;border:1px solid var(--gray-200);text-align:center;font-weight:700">${val}</td><td style="padding:.4rem;border:1px solid var(--gray-200)">${label}</td></tr>`; }
+    return html+'</table>';
+}
+
+function buildGuidance(){
+    const g=document.getElementById('guidance');
+    let html='<h3 style="margin:1.5rem 0 .75rem">🧭 Personalized Guidance</h3>';
+    html+='<div class="alert alert-purple">Based on your responses, here are some gentle suggestions. This is <strong>not a diagnosis</strong>.</div>';
+    const sev=[scores.gad7.severity,scores.phq9.severity,scores.iat.severity,scores.sassv.severity];
+    const hasHigh=sev.includes('high'),hasMod=sev.includes('moderate');
+    html+=`<div class="guide-card guide-mild"><h4>🌿 Self-Care & Wellness (For Everyone)</h4><ul>
+        <li>🧘 <strong>Relaxation techniques:</strong> Try deep breathing (4-7-8 technique), progressive muscle relaxation, or guided meditation.</li>
+        <li>😴 <strong>Sleep hygiene:</strong> Aim for 8-10 hours. Avoid screens 1 hour before bed.</li>
+        <li>📱 <strong>Healthy screen habits:</strong> Set daily limits. Take breaks every 30 minutes.</li>
+        <li>🏃 <strong>Physical activity:</strong> Even 15-20 minutes of movement boosts mood.</li>
+        <li>📓 <strong>Journaling:</strong> Write down 3 things you're grateful for each day.</li>
+        <li>🏠 <strong>Visit MindSpace Distress Club:</strong> Fidget toys, coloring, quiet zones, breathing exercises.</li></ul></div>`;
+    if(hasMod||hasHigh){
+        html+=`<div class="guide-card guide-mod"><h4>🤝 Additional Support</h4><ul>
+            <li>👥 <strong>Peer support:</strong> Talk to a trusted friend.</li>
+            <li>🏫 <strong>School counseling:</strong> Confidential and trained to help.</li>
+            <li>🏠 <strong>MindSpace activities:</strong> Group activities for peer connection.</li></ul></div>`;
+    }
+    if(hasHigh){
+        html+=`<div class="guide-card guide-high"><h4>❤️ Professional Support Recommended</h4><ul>
+            <li>🩺 <strong>Talk to a professional:</strong> A healthcare provider, therapist, or counselor can help.</li>
+            <li>📋 <strong>Trusted referrals:</strong> Ask your school counselor for a referral.</li>
+            <li>❤️ <strong>You matter:</strong> Reaching out is a sign of strength.</li></ul></div>`;
+    }
+    g.innerHTML=html;
+}
+
+function toggleReveal(){
+    const panel=document.getElementById('hiddenP'), btn=document.getElementById('revBtn');
+    if(panel.classList.contains('open')){panel.classList.remove('open');btn.textContent='🔓 Show My Scores & Details';}
+    else{panel.classList.add('open');btn.textContent='🔒 Hide My Scores & Details';}
+}
+
+// ============================================================
+//  BOOKING
+// ============================================================
+
+function bookRoom(){
+    const date=document.getElementById('b_date').value, time=document.getElementById('b_time').value;
+    if(!date||!time){alert('Please select a date and time.');return;}
+    document.getElementById('bookConfirm').style.display='block';
+    document.getElementById('bookConfirm').innerHTML=`<div class="alert alert-success">✅ <strong>Reservation Confirmed!</strong><br>📅 Date: ${date}<br>⏰ Time: ${time}<br>🆔 Booking ID: BK-${Date.now().toString(36).toUpperCase()}<br><br>Just show up — no names needed.</div>`;
+    currentData.booking_date=date; currentData.booking_time=time; currentData.booking_note=document.getElementById('b_note').value.trim();
+    updateSavedResponse(currentData);
+}
+
+// ============================================================
+//  EVALUATION SUBMISSION
+// ============================================================
+
+function submitEval(){
+    const fv=document.getElementById('eval_F_visited').value;
+    if(!fv){alert('Please indicate in Section F whether you visited the MindSpace room.');return;}
+
+    let evalData={eval_F_visited:fv}; let html='';
+
+    ['A','B','C','D','E','G'].forEach(sid=>{
+        const sec=EVAL_SECTIONS.find(s=>s.id===sid);
+        html+=`<div class="qsec-header ${sec.color}" style="margin-top:1rem">📌 ${sec.title}</div>`;
+        let secTotal=0,secCount=0;
+        html+='<table style="width:100%;border-collapse:collapse;font-size:.82rem;margin-bottom:.5rem"><tr style="background:var(--gray-100)"><th style="padding:.4rem;border:1px solid var(--gray-200);width:30px">#</th><th style="padding:.4rem;border:1px solid var(--gray-200)">Statement</th><th style="padding:.4rem;border:1px solid var(--gray-200);width:60px;text-align:center">Score</th><th style="padding:.4rem;border:1px solid var(--gray-200)">Response</th></tr>';
+        sec.items.forEach((item,qi)=>{
+            const sel=document.querySelector(`input[name="eval_${sid}_${qi}"]:checked`);
+            const val=sel?parseInt(sel.value):0; const label=sel?EVAL_LIKERT5_LABELS[val-1]:'Not answered';
+            secTotal+=val;secCount++;
+            html+=`<tr><td style="padding:.4rem;border:1px solid var(--gray-200)">${qi+1}</td><td style="padding:.4rem;border:1px solid var(--gray-200)">${item}</td><td style="padding:.4rem;border:1px solid var(--gray-200);text-align:center;font-weight:700">${val||'-'}</td><td style="padding:.4rem;border:1px solid var(--gray-200)">${label}</td></tr>`;
+            evalData[`Eval_${sid}_Q${qi+1}`]=val;
+        }); html+='</table>';
+        html+=`<div style="font-size:.82rem;color:var(--gray-600);margin-bottom:.5rem"><strong>Average:</strong> ${secCount>0?(secTotal/secCount).toFixed(2):'0'} / 5.00</div>`;
+    });
+
+    html+=`<div class="qsec-header rose" style="margin-top:1rem">📌 Section F: MindSpace Distress Club</div>`;
+    html+=`<div style="font-size:.85rem;margin-bottom:.5rem"><strong>Visited:</strong> ${fv==='yes'?'Yes':'No'}</div>`;
+    if(fv==='yes'){
+        const secF=EVAL_SECTIONS.find(s=>s.id==='F');
+        html+='<table style="width:100%;border-collapse:collapse;font-size:.82rem;margin-bottom:.5rem"><tr style="background:var(--gray-100)"><th style="padding:.4rem;border:1px solid var(--gray-200);width:30px">#</th><th style="padding:.4rem;border:1px solid var(--gray-200)">Statement</th><th style="padding:.4rem;border:1px solid var(--gray-200);width:60px;text-align:center">Score</th><th style="padding:.4rem;border:1px solid var(--gray-200)">Response</th></tr>';
+        secF.items_visited.forEach((item,qi)=>{
+            const sel=document.querySelector(`input[name="eval_F_v_${qi}"]:checked`);
+            const val=sel?parseInt(sel.value):0; const label=sel?EVAL_LIKERT5_LABELS[val-1]:'Not answered';
+            html+=`<tr><td style="padding:.4rem;border:1px solid var(--gray-200)">${qi+1}</td><td style="padding:.4rem;border:1px solid var(--gray-200)">${item}</td><td style="padding:.4rem;border:1px solid var(--gray-200);text-align:center;font-weight:700">${val||'-'}</td><td style="padding:.4rem;border:1px solid var(--gray-200)">${label}</td></tr>`;
+            evalData[`Eval_F_Visited_Q${qi+1}`]=val;
+        }); html+='</table>';
+    } else {
+        const sel=document.querySelector('input[name="eval_F_nv_0"]:checked');
+        const val=sel?parseInt(sel.value):0; const label=sel?EVAL_LIKERT5_LABELS[val-1]:'Not answered';
+        html+=`<div style="font-size:.85rem;margin-bottom:.5rem">"I would like to try the MindSpace room in the future." → <strong>${label} (${val})</strong></div>`;
+        evalData['Eval_F_WouldTry']=val;
+    }
+
+    html+=`<div class="qsec-header green" style="margin-top:1rem">📌 Section H: Short Optional Questions</div>`;
+    EVAL_SECTIONS.find(s=>s.id==='H').items.forEach((item,qi)=>{
+        const val=document.getElementById(`eval_H_${qi}`).value.trim()||'(No response)';
+        html+=`<div style="margin-bottom:.8rem"><strong>${qi+1}. ${item}</strong><br><span style="color:var(--gray-600);font-size:.88rem">${val}</span></div>`;
+        evalData[`Eval_H_Q${qi+1}`]=val;
+    });
+
+    document.getElementById('evalResContent').innerHTML=html;
+
+    Object.assign(currentData,evalData);
+    currentData.eval_completed='Yes';
+    currentData.submissionType='Full Assessment + Evaluation';
+
+    updateSavedResponse(currentData);
+    document.getElementById('sendStatus2').innerHTML=`<div class="send-status send-ok">✅ Your evaluation has been saved securely.</div>`;
+
+    go('evalresults');
+}
+
+// ============================================================
+//  LOCAL STORAGE — DATA PERSISTENCE
+// ============================================================
+
+function getAllResponses(){
+    try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'); }catch(e){return[];}
+}
+function saveResponse(data){
+    try{
+        const all=getAllResponses();
+        all.push({...data,_savedAt:new Date().toISOString()});
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(all));
+    }catch(e){console.error('Save error:',e);}
+}
+function updateSavedResponse(data){
+    try{
+        const all=getAllResponses();
+        const idx=all.findIndex(r=>r.id===data.id);
+        if(idx>=0) all[idx]={...data,_savedAt:new Date().toISOString()};
+        else all.push({...data,_savedAt:new Date().toISOString()});
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(all));
+    }catch(e){console.error('Update error:',e);}
+}
+
+// ============================================================
+//  ADMIN PANEL
+// ============================================================
+
+document.addEventListener('keydown',function(e){
+    if(e.ctrlKey&&e.shiftKey&&(e.key==='A'||e.key==='a')){e.preventDefault();toggleAdmin();}
+});
+
+function toggleAdmin(){
+    const o=document.getElementById('adminOverlay');
+    if(o.classList.contains('open'))closeAdmin();else openAdmin();
+}
+function openAdmin(){ document.getElementById('adminOverlay').classList.add('open'); renderAdminPanel(); }
+function closeAdmin(){ document.getElementById('adminOverlay').classList.remove('open'); }
+
+document.getElementById('adminOverlay').addEventListener('click',function(e){ if(e.target===this)closeAdmin(); });
+
+function renderAdminPanel(){
+    const responses=getAllResponses();
+
+    // Stats
+    const totalR=responses.length;
+    const totalAssess=responses.filter(r=>r.GAD7_Total!==undefined).length;
+    const totalEval=responses.filter(r=>r.eval_completed==='Yes').length;
+    const ages=responses.map(r=>parseInt(r.age)).filter(a=>!isNaN(a));
+    const avgAge=ages.length?(ages.reduce((a,b)=>a+b,0)/ages.length).toFixed(1):'N/A';
+    const males=responses.filter(r=>r.sex==='Male').length;
+    const females=responses.filter(r=>r.sex==='Female').length;
+
+    const gad7Scores=responses.map(r=>r.GAD7_Total).filter(v=>v!==undefined&&v!=='');
+    const phq9Scores=responses.map(r=>r.PHQ9_Total).filter(v=>v!==undefined&&v!=='');
+    const iatScores=responses.map(r=>r.IAT_Total).filter(v=>v!==undefined&&v!=='');
+    const sassvScores=responses.map(r=>r.SASSV_Total).filter(v=>v!==undefined&&v!=='');
+
+    const avg=arr=>arr.length?(arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(1):'N/A';
+
+    document.getElementById('adminStats').innerHTML=`
+        <div class="admin-stat"><div class="val">${totalR}</div><div class="lbl">Total Responses</div></div>
+        <div class="admin-stat"><div class="val">${totalAssess}</div><div class="lbl">Assessments</div></div>
+        <div class="admin-stat"><div class="val">${totalEval}</div><div class="lbl">Evaluations</div></div>
+        <div class="admin-stat"><div class="val">${avgAge}</div><div class="lbl">Avg Age</div></div>
+        <div class="admin-stat"><div class="val">${males}/${females}</div><div class="lbl">M / F</div></div>
+        <div class="admin-stat"><div class="val">${avg(gad7Scores)}</div><div class="lbl">Avg GAD-7</div></div>
+        <div class="admin-stat"><div class="val">${avg(phq9Scores)}</div><div class="lbl">Avg PHQ-9</div></div>
+        <div class="admin-stat"><div class="val">${avg(iatScores)}</div><div class="lbl">Avg IAT</div></div>
+    `;
+
+    // Table
+    const tableWrap=document.getElementById('adminTableWrap');
+    if(totalR===0){
+        tableWrap.innerHTML='<div style="padding:2rem;text-align:center;color:var(--gray-500)">No responses yet. Complete an assessment to see data here.</div>';
+        document.getElementById('adminDetail').innerHTML='';
+        return;
+    }
+
+    const showCols=['id','timestamp','age','sex','grade','GAD7_Total','GAD7_Level','PHQ9_Total','PHQ9_Level','IAT_Total','IAT_Level','SASSV_Total','SASSV_Level','eval_completed'];
+
+    let html='<table class="admin-table"><thead><tr><th>#</th>';
+    showCols.forEach(k=>html+=`<th>${k}</th>`);
+    html+='<th>Actions</th></tr></thead><tbody>';
+    responses.forEach((r,i)=>{
+        html+='<tr>';
+        html+=`<td>${i+1}</td>`;
+        showCols.forEach(k=>{
+            let v=String(r[k]??'');
+            if(k==='timestamp'&&v)v=v.substring(0,16).replace('T',' ');
+            html+=`<td title="${v}">${v.substring(0,25)}</td>`;
+        });
+        html+=`<td><button class="btn btn-s" style="padding:.2rem .5rem;font-size:.7rem" onclick="viewResponse(${i})">👁 View</button></td>`;
+        html+='</tr>';
+    });
+    html+='</tbody></table>';
+
+    const allKeys=new Set(); responses.forEach(r=>Object.keys(r).forEach(k=>allKeys.add(k)));
+    html+=`<div style="padding:.5rem;font-size:.72rem;color:var(--gray-500)">Showing ${showCols.length} key columns. CSV download includes all ${allKeys.size} columns.</div>`;
+    tableWrap.innerHTML=html;
+}
+
+function viewResponse(idx){
+    const responses=getAllResponses();
+    const r=responses[idx];
+    if(!r)return;
+    const detail=document.getElementById('adminDetail');
+    let html=`<h4 style="margin-bottom:.5rem">📋 Full Response: ${r.id||'#'+(idx+1)}</h4>`;
+    html+='<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody>';
+    Object.keys(r).forEach(k=>{
+        html+=`<tr><td><strong>${k}</strong></td><td>${String(r[k]??'')}</td></tr>`;
+    });
+    html+='</tbody></table>';
+    detail.innerHTML=html;
+    detail.scrollIntoView({behavior:'smooth'});
+}
+
+// ============================================================
+//  CSV / JSON DOWNLOAD
+// ============================================================
+
+function downloadCSV(){
+    const responses=getAllResponses();
+    if(responses.length===0){alert('No responses to download.');return;}
+    const allKeys=new Set(); responses.forEach(r=>Object.keys(r).forEach(k=>allKeys.add(k)));
+    const headers=Array.from(allKeys);
+
+    let csv=headers.map(h=>`"${h.replace(/"/g,'""')}"`).join(',')+'\n';
+    responses.forEach(r=>{
+        csv+=headers.map(h=>{let v=String(r[h]??'').replace(/"/g,'""');return`"${v}"`;}).join(',')+'\n';
+    });
+
+    const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url;
+    a.download=`MindSpace_Responses_${new Date().toISOString().split('T')[0]}.csv`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+
+function downloadJSON(){
+    const responses=getAllResponses();
+    if(responses.length===0){alert('No responses to download.');return;}
+    const blob=new Blob([JSON.stringify(responses,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url;
+    a.download=`MindSpace_Responses_${new Date().toISOString().split('T')[0]}.json`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+
+function clearLocalData(){
+    const responses=getAllResponses();
+    if(responses.length===0){alert('No data to clear.');return;}
+    if(confirm(`⚠️ Delete all ${responses.length} locally stored responses?\n\nMake sure you downloaded the CSV first!`)){
+        if(confirm('This CANNOT be undone. Are you absolutely sure?')){
+            localStorage.removeItem(STORAGE_KEY);
+            renderAdminPanel();
+            document.getElementById('adminDetail').innerHTML='';
+            alert('All local data cleared.');
+        }
+    }
+}
+
+// ============================================================
+//  UTILITIES
+// ============================================================
+
+function resetAll(){ if(confirm('Start a new assessment? Your data has already been saved.'))location.reload(); }
+
+// ============================================================
+//  INIT
+// ============================================================
+
+buildAll();
+updateNav();
+</script>
+
+</body>
+</html>
